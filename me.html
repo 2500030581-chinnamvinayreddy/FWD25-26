@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Arrow Controlled Scroll</title>
+  <style>
+    .scroll-wrapper {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .scroll-container {
+      display: flex;
+      transition: scroll-left 0.3s;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      padding: 10px;
+    }
+
+    .scroll-item {
+      min-width: 200px;
+      height: 150px;
+      margin-right: 10px;
+      background-color: #f2f2f2;
+      text-align: center;
+      line-height: 150px;
+      font-size: 20px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    .arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: #333;
+      color: white;
+      border: none;
+      padding: 10px;
+      cursor: pointer;
+      z-index: 1;
+    }
+
+    .arrow.left {
+      left: 0;
+    }
+
+    .arrow.right {
+      right: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Scroll with Arrows</h2>
+  <div class="scroll-wrapper">
+    <button class="arrow left" onclick="scrollLeft()">←</button>
+    <div class="scroll-container" id="scrollContainer">
+      <div class="scroll-item">Item 1</div>
+      <div class="scroll-item">Item 2</div>
+      <div class="scroll-item">Item 3</div>
+      <div class="scroll-item">Item 4</div>
+      <div class="scroll-item">Item 5</div>
+      <div class="scroll-item">Item 6</div>
+    </div>
+    <button class="arrow right" onclick="scrollRight()">→</button>
+  </div>
+
+  <script>
+    const container = document.getElementById('scrollContainer');
+
+    function scrollLeft() {
+      container.scrollBy({ left: -220, behavior: 'smooth' });
+    }
+
+    function scrollRight() {
+      container.scrollBy({ left: 220, behavior: 'smooth' });
+    }
+  </script>
+
+</body>
+</html>

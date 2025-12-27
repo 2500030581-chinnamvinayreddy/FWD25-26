@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oppurtune – My Cart</title>
+
+  <style>
+    body {
+      font-family: Inter, Arial, sans-serif;
+      background: #f5f6fb;
+      padding: 40px;
+      margin: 0;
+      color: #1d1d1d;
+    }
+
+    .title {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 25px;
+    }
+
+    .cart-container {
+      display: flex;
+      gap: 30px;
+      align-items: flex-start;
+    }
+
+    /* Left Card */
+    .cart-left {
+      background: white;
+      padding: 30px;
+      width: 65%;
+      border-radius: 22px;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.08);
+    }
+
+    .product-header {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+
+    .icon {
+      background: linear-gradient(135deg, #ffb95e, #9a6bff);
+      padding: 14px;
+      font-size: 24px;
+      border-radius: 14px;
+      color: white;
+    }
+
+    .product-header h2 {
+      font-size: 22px;
+      margin: 0;
+    }
+
+    .benefits-link {
+      font-size: 14px;
+      color: #4a7bff;
+      text-decoration: none;
+    }
+
+    /* Plan Cards */
+    .plans {
+      display: flex;
+      gap: 20px;
+    }
+
+    .plan-card {
+      flex: 1;
+      background: #fafafa;
+      padding: 20px;
+      border-radius: 16px;
+      border: 1px solid #e7e7e7;
+      transition: 0.3s;
+      position: relative;
+    }
+
+    .plan-card:hover {
+      transform: translateY(-4px);
+      border-color: #b5b5b5;
+    }
+
+    .plan-title {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .plan-price {
+      font-size: 20px;
+      font-weight: 700;
+      margin-top: 5px;
+    }
+
+    .old-price {
+      text-decoration: line-through;
+      color: #8d8d8d;
+      font-size: 14px;
+      margin-left: 6px;
+    }
+
+    .popular {
+      border: 2px solid #ff9e22;
+      background: #fffdf6;
+    }
+
+    .badge {
+      position: absolute;
+      right: 15px;
+      top: -12px;
+      background: #1d1d1d;
+      color: white;
+      padding: 4px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+    }
+
+    .save-tag {
+      background: #41cd6b;
+      color: white;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      display: inline-block;
+      margin-top: 6px;
+    }
+
+    .per-day {
+      font-size: 12px;
+      margin-top: 4px;
+      color: #4a4a4a;
+    }
+
+    .delete-btn {
+      display: block;
+      margin-top: 25px;
+      color: #0057ff;
+      text-decoration: none;
+      font-size: 15px;
+    }
+
+    /* Right Card */
+    .cart-right {
+      background: white;
+      padding: 30px;
+      width: 35%;
+      border-radius: 22px;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.08);
+    }
+
+    .cart-right h3 {
+      margin-top: 0;
+      margin-bottom: 20px;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      margin: 12px 0;
+      font-size: 16px;
+    }
+
+    .discount span:last-child {
+      color: #1fb349;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #ececec;
+      margin: 20px 0;
+    }
+
+    .price-total {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .amount {
+      font-size: 22px;
+    }
+
+    .continue-btn {
+      width: 100%;
+      background: #1f5bff;
+      border: none;
+      padding: 14px 0;
+      color: white;
+      border-radius: 30px;
+      font-size: 17px;
+      margin-top: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .continue-btn:hover {
+      background: #164ad4;
+    }
+
+    .renew-text {
+      font-size: 13px;
+      margin-top: 10px;
+      color: #707070;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .cart-container {
+        flex-direction: column;
+      }
+
+      .cart-left, .cart-right {
+        width: 100%;
+      }
+    }
+  </style>
+
+</head>
+<body>
+
+<h1 class="title">My cart</h1>
+
+<div class="cart-container">
+
+  <!-- LEFT PANEL -->
+  <div class="cart-left">
+
+    <div class="product-header">
+        <div class="icon">👑</div>
+        <div>
+            <h2>Oppurtune 360 Pro</h2>
+            <a href="#" class="benefits-link">View benefits</a>
+        </div>
+    </div>
+
+    <div class="plans">
+
+        <!-- 1 month -->
+        <div class="plan-card">
+            <p class="plan-title">1 month</p>
+            <p class="plan-price">₹ 847</p>
+        </div>
+
+        <!-- 3 months -->
+        <div class="plan-card popular">
+            <span class="badge">Popular</span>
+            <p class="plan-title">3 months</p>
+            <p class="plan-price">
+                ₹ 1,694 <span class="old-price">₹ 2,541</span>
+            </p>
+            <span class="save-tag">Save 33%</span>
+            <p class="per-day">just ₹ 19/day</p>
+        </div>
+
+        <!-- 6 months -->
+        <div class="plan-card">
+            <p class="plan-title">6 months</p>
+            <p class="plan-price">
+                ₹ 2,542 <span class="old-price">₹ 5,082</span>
+            </p>
+            <span class="save-tag">Save 50%</span>
+        </div>
+
+    </div>
+
+    <a class="delete-btn" href="#">Delete</a>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="cart-right">
+      <h3>Price details</h3>
+
+      <div class="price-row">
+          <span>Total</span>
+          <span>₹ 2,541</span>
+      </div>
+
+      <div class="price-row discount">
+          <span>Discount</span>
+          <span>- ₹ 847</span>
+      </div>
+
+      <div class="price-row">
+          <span>Estimated GST</span>
+          <span>₹ 305</span>
+      </div>
+
+      <hr>
+
+      <div class="price-total">
+          <span>Total payable amount</span>
+          <span class="amount">₹ 1,999</span>
+      </div>
+
+      <button class="continue-btn">Continue</button>
+
+      <p class="renew-text">Renews automatically every 3 months unless cancelled</p>
+  </div>
+
+</div>
+
+</body>
+</html>

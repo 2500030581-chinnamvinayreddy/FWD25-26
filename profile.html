@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navbar - Login & Register</title>
+    <link rel="stylesheet" href="navbar-styles.css">
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background-color: #f9fafb;
+    color: #111827;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+/* ========== NAVBAR ========== */
+.navbar {
+    background-color: white;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    border-bottom: 1px solid #e5e7eb;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+}
+
+/* Logo */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #2563eb;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.logo .icon {
+    width: 24px;
+    height: 24px;
+}
+
+/* Navigation Links */
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.nav-links a {
+    color: #4b5563;
+    text-decoration: none;
+    transition: color 0.2s;
+    font-size: 1rem;
+}
+
+.nav-links a:hover {
+    color: #111827;
+}
+
+/* Auth Section */
+.nav-auth {
+    position: relative;
+}
+
+.auth-buttons {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+/* Login Button */
+.btn-login {
+    padding: 0.5rem 1.5rem;
+    background: none;
+    border: none;
+    color: #374151;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: color 0.2s;
+}
+
+.btn-login:hover {
+    color: #111827;
+}
+
+/* Register Button */
+.btn-register {
+    padding: 0.5rem 1.5rem;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.2s;
+}
+
+.btn-register:hover {
+    background-color: #1d4ed8;
+}
+
+/* User Avatar Button */
+.avatar-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 1.125rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s;
+}
+
+.avatar-btn:hover {
+    background-color: #1d4ed8;
+}
+
+/* ========== PROFILE DROPDOWN ========== */
+.profile-dropdown {
+    position: absolute;
+    top: 60px;
+    right: 0;
+    background-color: white;
+    border-radius: 0.5rem;
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e5e7eb;
+    width: 320px;
+    z-index: 200;
+}
+
+.profile-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid #e5e7eb;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.profile-avatar-large {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background-color: #2563eb;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: 600;
+}
+
+.profile-info h3 {
+    font-size: 1.125rem;
+    color: #111827;
+    margin-bottom: 0.25rem;
+}
+
+.profile-info p {
+    font-size: 0.875rem;
+    color: #6b7280;
+}
+
+.profile-details {
+    padding: 1rem;
+}
+
+.profile-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    transition: background-color 0.2s;
+    margin-bottom: 0.5rem;
+}
+
+.profile-item:hover {
+    background-color: #f9fafb;
+}
+
+.profile-item .icon {
+    width: 20px;
+    height: 20px;
+    color: #4b5563;
+    flex-shrink: 0;
+    margin-top: 0.25rem;
+}
+
+.profile-item .label {
+    font-size: 0.875rem;
+    color: #6b7280;
+    margin-bottom: 0.125rem;
+}
+
+.profile-item .value {
+    font-size: 0.9375rem;
+    color: #111827;
+}
+
+.profile-footer {
+    padding: 1rem;
+    border-top: 1px solid #e5e7eb;
+}
+
+.btn-logout {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: none;
+    border: none;
+    color: #dc2626;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.2s;
+}
+
+.btn-logout:hover {
+    background-color: #fef2f2;
+}
+
+.btn-logout .icon {
+    width: 16px;
+    height: 16px;
+}
+
+/* ========== MODAL ========== */
+.modal {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 300;
+    padding: 1rem;
+}
+
+.modal-content {
+    background-color: white;
+    border-radius: 0.5rem;
+    max-width: 28rem;
+    width: 100%;
+    padding: 1.5rem;
+    position: relative;
+}
+
+.modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: #9ca3af;
+    cursor: pointer;
+    transition: color 0.2s;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-close:hover {
+    color: #4b5563;
+}
+
+.modal-content h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: #111827;
+}
+
+/* Form Styles */
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    color: #374151;
+    margin-bottom: 0.5rem;
+    font-size: 0.9375rem;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 0.5rem 1rem;
+    border: 1px solid #d1d5db;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9375rem;
+    color: #4b5563;
+    cursor: pointer;
+}
+
+.checkbox-label input {
+    cursor: pointer;
+}
+
+.link {
+    color: #2563eb;
+    text-decoration: none;
+    font-size: 0.9375rem;
+}
+
+.link:hover {
+    text-decoration: underline;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 0.75rem 1.5rem;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+
+.btn-submit:hover {
+    background-color: #1d4ed8;
+}
+
+.modal-footer-text {
+    margin-top: 1rem;
+    text-align: center;
+    color: #4b5563;
+    font-size: 0.9375rem;
+}
+
+/* ========== ICON STYLES ========== */
+.icon {
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+    }
+
+    .profile-dropdown {
+        right: 1rem;
+        left: 1rem;
+        width: auto;
+    }
+}
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <!-- Logo -->
+                <div class="logo">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                    </svg>
+                    <span>InternHub</span>
+                </div>
+
+                <!-- Navigation Links -->
+                <div class="nav-links">
+                    <a href="#">Home</a>
+                    <a href="#">Internships</a>
+                    <a href="#">About</a>
+                    <a href="#">Contact</a>
+                </div>
+
+                <!-- Auth Section -->
+                <div class="nav-auth">
+                    <!-- Login & Register Buttons (visible when not logged in) -->
+                    <div id="authButtons" class="auth-buttons">
+                        <button class="btn-login" onclick="openLoginModal()">Login</button>
+                        <button class="btn-register" onclick="openRegisterModal()">Register</button>
+                    </div>
+                    
+                    <!-- User Profile Avatar (visible when logged in) -->
+                    <div id="userProfile" class="user-profile" style="display: none;">
+                        <button class="avatar-btn" onclick="toggleProfileDropdown()" id="avatarBtn">U</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Profile Dropdown -->
+    <div id="profileDropdown" class="profile-dropdown" style="display: none;">
+        <div class="profile-header">
+            <div class="profile-avatar-large" id="profileAvatarLarge">U</div>
+            <div class="profile-info">
+                <h3 id="profileName">User Name</h3>
+                <p>Member</p>
+            </div>
+        </div>
+        <div class="profile-details">
+            <div class="profile-item">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <div>
+                    <p class="label">Full Name</p>
+                    <p class="value" id="profileNameDetail">User Name</p>
+                </div>
+            </div>
+            <div class="profile-item">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+                <div>
+                    <p class="label">Email</p>
+                    <p class="value" id="profileEmail">user@example.com</p>
+                </div>
+            </div>
+        </div>
+        <div class="profile-footer">
+            <button class="btn-logout" onclick="logout()">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                    <polyline points="16 17 21 12 16 7"></polyline>
+                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                </svg>
+                Logout
+            </button>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeLoginModal()">&times;</button>
+            <h2>Welcome Back</h2>
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <div class="form-footer">
+                    <label class="checkbox-label">
+                        <input type="checkbox">
+                        <span>Remember me</span>
+                    </label>
+                    <a href="#" class="link">Forgot password?</a>
+                </div>
+                <button type="submit" class="btn-submit">Login</button>
+            </form>
+            <p class="modal-footer-text">
+                Don't have an account? <a href="#" class="link" onclick="switchToRegister()">Register</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Registration Modal -->
+    <div id="registerModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeRegisterModal()">&times;</button>
+            <h2>Create Your Account</h2>
+            <form id="registerForm" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label for="registerName">Full Name</label>
+                    <input type="text" id="registerName" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email Address</label>
+                    <input type="email" id="registerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Password</label>
+                    <input type="password" id="registerPassword" required>
+                </div>
+                <button type="submit" class="btn-submit">Register</button>
+            </form>
+            <p class="modal-footer-text">
+                Already have an account? <a href="#" class="link" onclick="switchToLogin()">Sign in</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Demo Content (just to show navbar behavior) -->
+    <div style="padding: 100px 20px; text-align: center; background-color: #f9fafb;">
+        <h1 style="color: #111827; margin-bottom: 20px;">Navbar Demo</h1>
+        <p style="color: #4b5563; font-size: 18px;">Click "Login" or "Register" to test the navbar functionality</p>
+    </div>
+
+    <script>
+        // User state
+let currentUser = null;
+
+// Initialize when page loads
+document.addEventListener('DOMContentLoaded', function() {
+    checkUserSession();
+    
+    // Close profile dropdown when clicking outside
+    document.addEventListener('click', function(event) {
+        const profileDropdown = document.getElementById('profileDropdown');
+        const avatarBtn = document.getElementById('avatarBtn');
+        
+        if (profileDropdown && avatarBtn && 
+            !profileDropdown.contains(event.target) && 
+            !avatarBtn.contains(event.target)) {
+            profileDropdown.style.display = 'none';
+        }
+    });
+});
+
+// Check if user is already logged in (from localStorage)
+function checkUserSession() {
+    const savedUser = localStorage.getItem('currentUser');
+    if (savedUser) {
+        currentUser = JSON.parse(savedUser);
+        updateUIForLoggedInUser();
+    }
+}
+
+// ========== MODAL FUNCTIONS ==========
+
+// Open Login Modal
+function openLoginModal() {
+    document.getElementById('loginModal').style.display = 'flex';
+}
+
+// Close Login Modal
+function closeLoginModal() {
+    document.getElementById('loginModal').style.display = 'none';
+    document.getElementById('loginForm').reset();
+}
+
+// Open Register Modal
+function openRegisterModal() {
+    document.getElementById('registerModal').style.display = 'flex';
+}
+
+// Close Register Modal
+function closeRegisterModal() {
+    document.getElementById('registerModal').style.display = 'none';
+    document.getElementById('registerForm').reset();
+}
+
+// Switch from Login to Register
+function switchToRegister() {
+    closeLoginModal();
+    openRegisterModal();
+}
+
+// Switch from Register to Login
+function switchToLogin() {
+    closeRegisterModal();
+    openLoginModal();
+}
+
+// ========== AUTHENTICATION FUNCTIONS ==========
+
+// Handle Login
+function handleLogin(event) {
+    event.preventDefault();
+    
+    const email = document.getElementById('loginEmail').value;
+    const password = document.getElementById('loginPassword').value;
+    
+    // Mock login - in a real app, validate with backend
+    currentUser = {
+        name: email.split('@')[0],
+        email: email
+    };
+    
+    // Save to localStorage
+    localStorage.setItem('currentUser', JSON.stringify(currentUser));
+    
+    updateUIForLoggedInUser();
+    closeLoginModal();
+}
+
+// Handle Registration
+function handleRegister(event) {
+    event.preventDefault();
+    
+    const name = document.getElementById('registerName').value;
+    const email = document.getElementById('registerEmail').value;
+    const password = document.getElementById('registerPassword').value;
+    
+    // Mock registration - in a real app, send to backend
+    currentUser = {
+        name: name,
+        email: email
+    };
+    
+    // Save to localStorage
+    localStorage.setItem('currentUser', JSON.stringify(currentUser));
+    
+    updateUIForLoggedInUser();
+    closeRegisterModal();
+}
+
+// ========== UI UPDATE FUNCTIONS ==========
+
+// Update UI for logged in user
+function updateUIForLoggedInUser() {
+    // Hide auth buttons (Login & Register)
+    document.getElementById('authButtons').style.display = 'none';
+    
+    // Show user profile avatar
+    const userProfile = document.getElementById('userProfile');
+    userProfile.style.display = 'block';
+    
+    // Set avatar initial (first letter of name)
+    const avatarBtn = document.getElementById('avatarBtn');
+    avatarBtn.textContent = currentUser.name.charAt(0).toUpperCase();
+    
+    // Update profile dropdown information
+    document.getElementById('profileName').textContent = currentUser.name;
+    document.getElementById('profileNameDetail').textContent = currentUser.name;
+    document.getElementById('profileEmail').textContent = currentUser.email;
+    document.getElementById('profileAvatarLarge').textContent = currentUser.name.charAt(0).toUpperCase();
+}
+
+// Toggle Profile Dropdown
+function toggleProfileDropdown() {
+    const dropdown = document.getElementById('profileDropdown');
+    if (dropdown.style.display === 'none' || dropdown.style.display === '') {
+        dropdown.style.display = 'block';
+    } else {
+        dropdown.style.display = 'none';
+    }
+}
+
+// Logout Function
+function logout() {
+    currentUser = null;
+    localStorage.removeItem('currentUser');
+    
+    // Hide user profile avatar
+    document.getElementById('userProfile').style.display = 'none';
+    
+    // Show auth buttons (Login & Register)
+    document.getElementById('authButtons').style.display = 'flex';
+    
+    // Hide profile dropdown
+    document.getElementById('profileDropdown').style.display = 'none';
+}
+
+// ========== CLOSE MODALS ON OUTSIDE CLICK ==========
+
+window.onclick = function(event) {
+    const loginModal = document.getElementById('loginModal');
+    const registerModal = document.getElementById('registerModal');
+    
+    // Close login modal if clicked outside
+    if (event.target === loginModal) {
+        closeLoginModal();
+    }
+    
+    // Close register modal if clicked outside
+    if (event.target === registerModal) {
+        closeRegisterModal();
+    }
+}
+
+    </script>
+</body>
+</html>
+
+
+

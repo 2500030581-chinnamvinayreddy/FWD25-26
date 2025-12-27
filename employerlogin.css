@@ -1,0 +1,490 @@
+/* General Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f5f5f5; /* Light grey background for the main body */
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* --- Header / Navigation Bar --- */
+.header {
+    background-color: #fff;
+    border-bottom: 1px solid #eee;
+    padding: 10px 0;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.naukri-logo {
+    height: 30px; /* Adjust as needed */
+    content: url('https://static.naukimg.com/s/7/0/assets/images/naukri_sLogo.svg'); /* Using a real logo URL for visual accuracy */
+}
+
+.nav {
+    display: flex;
+    gap: 20px;
+}
+
+.nav-link {
+    font-size: 14px;
+    padding: 5px 0;
+    color: #333;
+}
+
+.talent-cloud {
+    color: rgb(56, 151, 151); /* Blue for Naukri Talent Cloud */
+    font-weight: bold;
+}
+
+.new-tag {
+    background-color: #ff5722; /* Red-orange color */
+    color: white;
+    font-size: 10px;
+    padding: 2px 4px;
+    border-radius: 3px;
+    margin-left: 5px;
+    vertical-align: top;
+}
+
+.contact-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.toll-free {
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+}
+
+.btn {
+    padding: 8px 15px;
+    border-radius: 4px;
+    font-size: 14px;
+    text-align: center;
+    cursor: pointer;
+    border: none;
+    transition: background-color 0.3s;
+}
+
+.btn-buy-online {
+    background-color: rgb(56, 151, 151);
+    color: white;
+}
+
+.btn-post-job {
+    background-color: #fff;
+    color: rgb(56, 151, 151);
+    border: 1px solid rgb(56, 151, 151);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.free-tag {
+    background-color: #4CAF50;
+    color: white;
+    font-size: 10px;
+    padding: 2px 4px;
+    border-radius: 3px;
+}
+
+.menu-icon {
+    font-size: 20px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #333;
+}
+
+/* --- Talent Decoded Section --- */
+.talent-decoded-section {
+    background: linear-gradient(135deg, #001f3f 0%, rgb(56, 151, 151) 100%); /* Deep blue gradient */
+    padding: 80px 0;
+    color: white;
+}
+
+.decoded-content {
+    display: flex;
+    gap: 50px;
+    align-items: center;
+}
+
+.text-content {
+    flex: 2;
+}
+
+.text-content h1 {
+    font-size: 18px;
+    font-weight: normal;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+}
+
+.text-content h2 {
+    font-size: 40px;
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.stat {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.btn-explore {
+    background-color: #ff5722;
+    color: white;
+    font-weight: bold;
+    padding: 12px 30px;
+    display: inline-block;
+    margin-top: 20px;
+}
+
+.form-card {
+    flex: 1;
+    background-color: white;
+    color: #333;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.form-tabs {
+    display: flex;
+    justify-content: space-around;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 15px;
+}
+
+.tab-button {
+    background: none;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-weight: bold;
+    color: #777;
+    border-bottom: 3px solid transparent;
+}
+
+.tab-button.active {
+    color: rgb(56, 151, 151);
+    border-bottom-color: #0073B1;
+}
+
+.form-card input[type="text"],
+.form-card input[type="email"] {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.radio-group {
+    margin: 15px 0;
+    font-size: 12px;
+}
+
+.radio-group span {
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.radio-group label {
+    margin-right: 15px;
+}
+
+.btn-callback {
+    width: 100%;
+    background-color: #ff5722;
+    color: white;
+    font-weight: bold;
+    padding: 12px;
+    margin-top: 5px;
+}
+
+
+/* --- Offerings Section --- */
+.offerings-section {
+    padding: 60px 0;
+    text-align: center;
+}
+
+.offerings-section h2, .hiring-simple-section h2 {
+    font-size: 30px;
+    margin-bottom: 10px;
+    color: rgb(56, 151, 151);
+}
+
+.subtitle {
+    font-size: 16px;
+    color: #555;
+    margin-bottom: 40px;
+}
+
+.offerings-grid {
+    display: flex;
+    gap: 30px;
+    text-align: left;
+}
+
+.offering-card {
+    flex: 1;
+    background-color: white;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    padding: 30px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.offering-card h3 {
+    font-size: 20px;
+    margin: 10px 0;
+    color: #333;
+}
+
+.offering-card p {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.view-plans {
+    color: rgb(56, 151, 151);
+    font-weight: bold;
+}
+
+.icon-placeholder {
+    height: 40px;
+    width: 40px;
+    background-color: #e0f7fa;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+/* --- Hiring Made Simple Section --- */
+.hiring-simple-section {
+    padding: 60px 0;
+    text-align: center;
+    background-color: #fff;
+}
+
+.business-types-grid {
+    display: flex;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.business-card {
+    flex: 1;
+    text-align: center;
+    
+}
+
+.img-placeholder {
+    height: 150px;
+    background-color: white;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #333;
+    border: 1px solid rgb(199, 191, 191);
+}
+
+/* --- Call to Action Section --- */
+.cta-section {
+    padding: 40px 0;
+    background-color: #f5f5f5;
+}
+
+.cta-box {
+    background-color: #e0f7fa; /* Light blue background */
+    color: #0073B1;
+    padding: 30px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.cta-small {
+    font-size: 14px;
+    font-weight: normal;
+}
+
+.btn-callback-lg {
+    background-color: rgb(56, 151, 151);
+    color: white;
+    font-weight: bold;
+    padding: 12px 25px;
+}
+
+/* --- FAQ Section --- */
+.faq-section {
+    padding: 60px 0;
+    background-color: #fff;
+}
+
+.faq-section h2 {
+    font-size: 30px;
+    margin-bottom: 30px;
+    text-align: center;
+    color: #333;
+}
+
+.faq-item {
+    border-bottom: 1px solid #eee;
+}
+
+.faq-question {
+    width: 100%;
+    background: none;
+    border: none;
+    text-align: left;
+    padding: 20px 0;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #333;
+}
+
+.toggle {
+    font-size: 24px;
+    color: rgb(56, 151, 151);
+}
+
+/* --- Footer --- */
+.footer {
+    background-color: #212121; /* Dark grey/black background */
+    color: #ccc;
+    padding-top: 40px;
+    font-size: 14px;
+}
+
+.footer-grid {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 30px;
+    border-bottom: 1px solid #444;
+}
+
+.footer-column {
+    flex-basis: 20%;
+}
+
+.footer-column h4 {
+    color: white;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.footer-column ul {
+    list-style: none;
+}
+
+.footer-column li {
+    margin-bottom: 8px;
+}
+
+.footer-column a {
+    color: #ccc;
+    transition: color 0.3s;
+}
+
+.footer-column a:hover {
+    color: white;
+}
+
+.contact-info {
+    text-align: right;
+}
+
+.contact-info a {
+    color: rgb(56, 151, 151)
+}
+
+.sales-enquiries {
+    padding: 30px 0;
+    border-bottom: 1px solid #444;
+}
+
+.sales-enquiries h4 {
+    color: white;
+    margin-bottom: 15px;
+}
+
+.sales-grid {
+    display: flex;
+    gap: 30px;
+}
+
+.sales-grid h5 {
+    color: white;
+    margin-bottom: 5px;
+}
+
+.sales-grid p, .sales-grid a {
+    display: block;
+    margin-bottom: 5px;
+    color: #ccc;
+}
+
+.copyright {
+    background-color: #1a1a1a;
+    padding: 15px 0;
+}
+
+.copyright-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-logo-text {
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+}
+
+.social-icons .icon-placeholder {
+    width: 25px;
+    height: 25px;
+    background-color: #444;
+    color: white;
+    border-radius: 4px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    margin-left: 5px;
+}

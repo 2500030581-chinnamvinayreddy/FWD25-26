@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Login</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="login-header">
+            <button class="close-btn" aria-label="Close">&times;</button> 
+        </div>
+
+        <div class="login-box">
+            <div class="title-row">
+                <h1>Admin Login</h1>
+                <a href="#" class="register-link">Register for free</a>
+            </div>
+
+            <form class="login-form">
+                <div class="form-group">
+                    <label for="email_id">Email ID / Username</label>
+                    <input type="text" id="email_id" placeholder="Enter your active Email ID / Username">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="password" placeholder="Enter your password">
+                        <span class="password-action">Show</span>
+                    </div>
+                    <a href="#" class="forgot-password">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="btn btn-login">Login</button>
+            </form>
+
+            <div class="login-options">
+                <a href="#" class="otp-link">Use OTP to Login</a>
+                <div class="separator">Or</div>
+                <button class="btn btn-google">
+                    <img src="image1.png" alt="not found" class="google-icon" width="30px" height="50px"> Sign in with Google
+                </button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

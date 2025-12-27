@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oppurtune Pro – UI Demo</title>
+  <link rel="stylesheet" href="style.css">
+  <style>body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #faf9f6;
+  color: #222;
+}
+
+/* Top Offer Banner */
+.top-offer {
+  background: #f7dca8;
+  color: #333;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.offer-badge {
+  background: #ff7f2a;
+  padding: 6px 14px;
+  border-radius: 20px;
+  color: white;
+}
+
+/* Hero Section */
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 50px 10%;
+  background: #fdf4e8;
+}
+
+.hero-content h1 {
+  font-size: 48px;
+  margin: 0;
+}
+
+.subtitle {
+  font-size: 22px;
+  margin: 10px 0 20px;
+}
+
+.cta {
+  padding: 14px 30px;
+  background: #1d4efc;
+  color: white;
+  font-size: 18px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+}
+
+.hero-image img {
+  width: 260px;
+  border-radius: 10px;
+}
+
+.tags {
+  margin-top: 15px;
+}
+
+.tag {
+  background: white;
+  padding: 8px 14px;
+  border-radius: 20px;
+  margin-bottom: 8px;
+  width: fit-content;
+  border: 1px solid #ddd;
+  font-size: 14px;
+}
+
+/* Comparison Table */
+.comparison {
+  background: white;
+  margin: 40px auto;
+  padding: 40px;
+  width: 70%;
+  border-radius: 20px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.comparison h2 {
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+table {
+  width: 70%;
+  align-items: center;
+  text-align: center;
+  border-collapse: collapse;
+  font-size: 18px;
+}
+
+thead {
+  background: #f6f6f6;
+}
+
+th, td {
+  padding: 14px;
+  border-bottom: 1px solid #e6e6e6;
+  text-align: left;
+
+}
+
+td:nth-child(2), td:nth-child(3) {
+  text-align: center;
+}
+
+.crown {
+  font-size: 28px;
+}
+
+
+
+.stats-box {
+    width: 80%;
+    margin: 40px auto;
+    padding: 40px;
+    background: linear-gradient(to right, #fff, #fff7eb);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    border: 1px solid #f0eeee;
+}
+
+.stat-item {
+    flex: 1;
+}
+
+.icon-area {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.icon-lightbulb {
+    font-size: 60px;
+}
+
+.stat-text h3,
+.stat-item h3 {
+    color: #f9a825;
+    font-size: 40px;
+    margin: 0 0 10px;
+    font-weight: 700;
+}
+
+.stat-text p,
+.stat-item p {
+    color: #1d2a4d;
+    font-size: 18px;
+    line-height: 1.4;
+}
+
+.vertical-line {
+    width: 1px;
+    background: #ddd;
+    height: 80px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .stats-box {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .vertical-line {
+        display: none;
+    }
+
+    .icon-area {
+        justify-content: center;
+    }
+}
+
+.cta:hover{
+    background-color: cornflowerblue;
+}
+</style>
+</head>
+<body>
+
+  <!-- Top banner -->
+  <div class="top-offer">
+    
+    <div class="offer-badge">Exclusive discount on Pro</div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Oppurtune Pro <span class="crown">👑</span></h1>
+      <p class="subtitle">Be seen. Be prepared. Be ahead.</p>
+      <a href="payyment.html" style="text-decoration: none;"><button class="cta">Get Oppurtune Pro</button></a>
+    </div>
+
+    <div class="hero-image">
+      <img src="imagepaccamass.png" alt="Person">
+      <div class="tags">
+        <div class="tag">🔥 Hidden jobs</div>
+        <div class="tag">🤖 AI interview practice</div>
+        <div class="tag">✨ Profile upgrade</div>
+        <div class="tag">📄 AI resume maker</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparison Table -->
+  <section class="comparison">
+    <h2>What you will get</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Feature</th> 
+          <th style="margin-left: 20px;">Current</th>
+          <th>Oppurtune Pro 👑</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>Auto-Apply on Oppurtune</td>
+          <td>—</td>
+          <td>✔️</td>
+        </tr>
+
+        <tr>
+          <td>Instant job alerts</td>
+          <td>—</td>
+          <td>✔️</td>
+        </tr>
+
+        <tr>
+          <td>AI-enhanced profile</td>
+          <td>—</td>
+          <td>✔️</td>
+        </tr>
+
+        <tr>
+          <td>Hidden job opportunities</td>
+          <td>—</td>
+          <td>✔️</td>
+        </tr>
+
+        <tr>
+          <td>AI Resume maker</td>
+          <td>—</td>
+          <td>✔️</td>
+        </tr>
+
+        <tr>
+          <td>AI Interview prep tools</td>
+          <td>—</td>
+          <td>✔️</td>
+        </tr>
+
+        <tr>
+          <td>In-demand skill insights</td>
+          <td>—</td>
+          <td>✔️</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+
+
+
+
+  <div class="stats-box">
+    <div class="stat-item icon-area">
+        <div class="icon-lightbulb">
+            💡
+        </div>
+        <div class="stat-text">
+            <h3>80%</h3>
+            <p>of recruiters start hiring with profile searches. Be seen with Oppurtune Pro.</p>
+        </div>
+    </div>
+
+    <div class="vertical-line"></div>
+
+    <div class="stat-item">
+        <h3>90%</h3>
+        <p>of users got more job invitations in their first month with Oppurtune Pro</p>
+    </div>
+</div>
+
+</body>
+</html>

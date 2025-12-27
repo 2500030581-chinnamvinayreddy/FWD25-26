@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .container {
+  display: flex;
+  width: 200px; /* Small width to force shrink */
+  border: 1px solid #ccc;
+}
+
+.box {
+  width: 150px;
+  height: 50px;
+  background: lightblue;
+  margin: 5px;
+  flex-shrink: 1; /* default behavior */
+}
+
+.no-shrink {
+  background: lightcoral;
+  flex-shrink: 0; /* won't shrink */
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+  <div class="box no-shrink">No Shrink</div>
+  <div class="box">Shrinkable</div>
+</div>
+</body>
+</html>

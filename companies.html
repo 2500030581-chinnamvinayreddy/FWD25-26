@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Listings</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #d1d5db;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #9ca3af;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9fafb;
+            color: #111827;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background: white;
+            border-right: 1px solid #e5e7eb;
+            padding: 24px;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sidebar h2 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .filter-section {
+            margin-bottom: 24px;
+        }
+
+        .filter-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .search-box {
+            position: relative;
+            margin-bottom: 12px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .checkbox-item input {
+            width: 16px;
+            height: 16px;
+        }
+
+        .checkbox-item span {
+            flex: 1;
+        }
+
+        .count {
+            color: #9ca3af;
+            font-size: 13px;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 24px;
+            overflow-y: auto;
+        }
+
+        .companies {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .company-card {
+            background: white;
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 16px;
+            border: 1px solid #f3f4f6;
+            display: flex;
+            gap: 16px;
+        }
+
+        .company-logo {
+            width: 48px;
+            height: 48px;
+            background: #f3f4f6;
+            border-radius: 6px;
+        }
+
+        .company-info {
+            flex: 1;
+        }
+
+        .company-name {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .rating {
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .star {
+            color: #fbbf24;
+        }
+
+        .tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: #f9fafb;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 13px;
+            color: #4b5563;
+        }
+
+       
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <h2>All Filters</h2>
+            
+            <!-- Company Type -->
+            <div class="filter-section">
+                <div class="filter-title">Company type</div>
+                <div class="checkbox-item">
+                    <input type="checkbox">
+                    <span>Corporate</span>
+                    <span class="count">(4,784)</span>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox">
+                    <span>Foreign MNC</span>
+                    <span class="count">(1,581)</span>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox">
+                    <span>Startup</span>
+                    <span class="count">(783)</span>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox">
+                    <span>Indian MNC</span>
+                    <span class="count">(649)</span>
+                </div>
+            </div>
+
+            <!-- Location -->
+            <div class="filter-section">
+                <div class="filter-title">Location</div>
+                <div class="search-box">
+                    <input type="text" placeholder="Search Location">
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox">
+                    <span>Bengaluru</span>
+                    <span class="count">(3,338)</span>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox">
+                    <span>Delhi / NCR</span>
+                    <span class="count">(5,177)</span>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox">
+                    <span>Mumbai (All Areas)</span>
+                    <span class="count">(2,731)</span>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox">
+                    <span>Hyderabad</span>
+                    <span class="count">(2,273)</span>
+                </div>
+            </div>
+
+            <!-- Industry -->
+            <div class="filter-section">
+                <div class="filter-title">Industry</div>
+                <div class="search-box">
+                    <input type="text" placeholder="Search Industry">
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox">
+                    <span>IT Services & Consulting</span>
+                    <span class="count">(2,443)</span>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox">
+                    <span>Software Product</span>
+                    <span class="count">(574)</span>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox">
+                    <span>Education / Training</span>
+                    <span class="count">(303)</span>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox">
+                    <span>Medical Services / Hospital</span>
+                    <span class="count">(292)</span>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox">
+                    <span>Industrial Equipment / Machinery</span>
+                    <span class="count">(287)</span>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox">
+                    <span>Recruitment / Staffing</span>
+                    <span class="count">(286)</span>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox">
+                    <span>Engineering & Construction</span>
+                    <span class="count">(272)</span>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox">
+                    <span>Pharmaceutical & Life Sciences</span>
+                    <span class="count">(247)</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="companies">
+                <!-- Company 1 -->
+                <div class="company-card">
+                    <div class="company-logo"></div>
+                    <div class="company-info">
+                        <div class="company-name">NBTC</div>
+                        <div class="rating"><span class="star">★</span> 3.3 | 476 reviews</div>
+                        <div class="tags">
+                            <span class="tag">Foreign MNC</span>
+                            <span class="tag">Oil & Gas</span>
+                            <span class="tag">10001-50000 emp.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Company 2 -->
+                <div class="company-card">
+                    <div class="company-logo"></div>
+                    <div class="company-info">
+                        <div class="company-name">Synersoft</div>
+                        <div class="rating"><span class="star">★</span> 4.8 | 8 reviews</div>
+                        <div class="tags">
+                            <span class="tag">Corporate</span>
+                            <span class="tag">IT Services & Consulting</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Company 3 -->
+                <div class="company-card">
+                    <div class="company-logo"></div>
+                    <div class="company-info">
+                        <div class="company-name">Viva Composite Panel</div>
+                        <div class="rating"><span class="star">★</span> 4.6 | 347 reviews</div>
+                        <div class="tags">
+                            <span class="tag">Corporate</span>
+                            <span class="tag">Building Material</span>
+                            <span class="tag">Founded: 2003</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Company 4 -->
+                <div class="company-card">
+                    <div class="company-logo"></div>
+                    <div class="company-info">
+                        <div class="company-name">Royal Sundaram</div>
+                        <div class="rating"><span class="star">★</span> 3.8 | 820 reviews</div>
+                        <div class="tags">
+                            <span class="tag">Corporate</span>
+                            <span class="tag">Insurance</span>
+                            <span class="tag">Founded: 2001</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Company 5 -->
+                <div class="company-card">
+                    <div class="company-logo"></div>
+                    <div class="company-info">
+                        <div class="company-name">Bajaj Life Insurance Limited</div>
+                        <div class="rating"><span class="star">★</span> 3.9 | 6,300 reviews</div>
+                        <div class="tags">
+                            <span class="tag">Corporate</span>
+                            <span class="tag">Insurance</span>
+                            <span class="tag">Founded: 2001</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Company 6 -->
+                <div class="company-card">
+                    <div class="company-logo"></div>
+                    <div class="company-info">
+                        <div class="company-name">Snowman Logistics</div>
+                        <div class="rating"><span class="star">★</span> 4.2 | 255 reviews</div>
+                        <div class="tags">
+                            <span class="tag">Indian MNC</span>
+                            <span class="tag">Courier / Logistics</span>
+                        </div>
+                    </div>
+                </div>
+
+                
+                
+                <!-- Company 7 -->
+                <div class="company-card">
+                    <div class="company-logo"></div>
+                    <div class="company-info">
+                        <div class="company-name">Anton Paar</div>
+                        <div class="rating"><span class="star">★</span> 3.5 | 50 reviews</div>
+                        <div class="tags">
+                            <span class="tag">Industrial Automation</span>
+                            <span class="tag">Founded: 1922</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Company 8 -->
+                <div class="company-card">
+                    <div class="company-logo"></div>
+                    <div class="company-info">
+                        <div class="company-name">Trubridge Healthcare</div>
+                        <div class="rating"><span class="star">★</span> 3.9 | 378 reviews</div>
+                        <div class="tags">
+                            <span class="tag">Corporate</span>
+                            <span class="tag">Analytics / KPO / Research</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

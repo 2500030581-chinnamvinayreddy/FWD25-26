@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+<style>
+    .navbar {
+    /* Basic navbar styling */
+    background-color: #fff;
+    height: 60px; /* Example height */
+    position: fixed; /* Ensures it stays at the top */
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    /* Hide the default box-shadow to use the pseudo-element one */
+    box-shadow: none; 
+}
+
+/* A container for the shadow effect */
+.navbar::after {
+    content: '';
+    position: absolute;
+    bottom: -380px; /* Positions the bottom of the shadow 10cm (approx 380px) below the navbar */
+    left: 0;
+    right: 0;
+    height: 380px; /* The height of the shadow effect itself */
+    pointer-events: none; /* Allows clicks to pass through the shadow area */
+    /* Create a soft, "smoke green" gradient effect */
+    background: linear-gradient(to bottom, 
+        rgba(0, 100, 0, 0.4) 0%,   /* Darker green near the navbar */
+        rgba(0, 100, 0, 0.2) 50%,
+        rgba(0, 100, 0, 0) 100%    /* Fading to transparent */
+    );
+    z-index: -1; /* Place the shadow behind the navbar content */
+}
+
+</style>
+</head>
+<body>
+    
+<nav class="navbar">
+    <h1>helooo</h1>
+    <h2>mounika</h2>
+    <h3>i love you</h3>
+</nav>
+
+
+
+
+
+
+</body>
+</html>
